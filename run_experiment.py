@@ -16,6 +16,7 @@ import pandas as pd
 import plotly.express as px
 import torch
 from scipy.stats import wilcoxon
+from huggingface_hub import snapshot_download
 from transformers import AutoModelForCausalLM, AutoModelForMaskedLM, AutoTokenizer
 
 MODELS = {
@@ -70,6 +71,10 @@ def main():
     rows = []
     for name, (hf, kind) in MODELS.items():
         print("running", name, flush=True)
+        try:  # prefer a copy already on disk
+            hf = snapshot_download(hf, local_files_only=True)
+        except Exception:
+            pass
         tok = AutoTokenizer.from_pretrained(hf)
         cls = AutoModelForCausalLM if kind == "causal" else AutoModelForMaskedLM
         model = cls.from_pretrained(hf).eval()
