@@ -1,6 +1,6 @@
 # High-context vs. low-context sensitivity in LLMs
 
-By Tanvi Vidyala. Started in COGS 150 (2025), experiment redone in 2026.
+By Tanvi Vidyala.
 
 ## Question
 
@@ -37,7 +37,3 @@ python3 run_experiment.py
 ```
 
 Needs torch, transformers, pandas, scipy and plotly. `stimuli.csv` has the items, `results.csv` every score and `summary.csv` the statistics.
-
-## The first version
-
-`cogs150.ipynb` and `original/results.csv` are the class project. It compared different final words across conditions, had no statistical test and no gpt2-medium scores, and its stated conclusion did not match its saved results.
